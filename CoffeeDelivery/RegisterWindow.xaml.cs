@@ -1,12 +1,11 @@
-using System;
+using System.Linq;
 using System.Windows;
+using CoffeeDelivery.AppData;
 
 namespace CoffeeDelivery
 {
     public partial class RegisterWindow : Window
     {
-        private readonly DatabaseService db = new DatabaseService();
-
         public RegisterWindow()
         {
             InitializeComponent();
@@ -21,17 +20,24 @@ namespace CoffeeDelivery
                 return;
             }
 
-            try
+            if (AppConnect.Users.Any(u => u.Login == LoginBox.Text.Trim()))
             {
-                db.Register(LoginBox.Text.Trim(), PasswordBox.Password, NameBox.Text.Trim(), PhoneBox.Text.Trim());
-                MessageBox.Show("Аккаунт создан. Теперь войдите в приложение.");
-                DialogResult = true;
-                Close();
+                MessageBox.Show("Такой логин уже используется.");
+                return;
             }
-            catch (Exception ex)
+
+            AppConnect.Users.Add(new User
             {
-                MessageBox.Show(ex.Message, "Не удалось создать аккаунт");
-            }
+                Id = AppConnect.Users.Max(u => u.Id) + 1,
+                Login = LoginBox.Text.Trim(),
+                Password = PasswordBox.Password,
+                FullName = NameBox.Text.Trim(),
+                Phone = PhoneBox.Text.Trim(),
+                RoleId = AppConnect.Roles.First(r => r.Name == "Пользователь").Id
+            });
+            MessageBox.Show("Аккаунт создан. Теперь войдите в приложение.");
+            DialogResult = true;
+            Close();
         }
     }
 }

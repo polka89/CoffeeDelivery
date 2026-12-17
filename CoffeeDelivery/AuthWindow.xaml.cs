@@ -1,4 +1,4 @@
-using System;
+using System.Linq;
 using System.Windows;
 using CoffeeDelivery.AppData;
 
@@ -6,8 +6,6 @@ namespace CoffeeDelivery
 {
     public partial class AuthWindow : Window
     {
-        private readonly DatabaseService db = new DatabaseService();
-
         public AuthWindow()
         {
             InitializeComponent();
@@ -15,22 +13,16 @@ namespace CoffeeDelivery
 
         private void Login_Click(object sender, RoutedEventArgs e)
         {
-            try
+            AppConnect.CurrentUser = AppConnect.Users.FirstOrDefault(u =>
+                u.Login == LoginBox.Text.Trim() && u.Password == PasswordBox.Password);
+            if (AppConnect.CurrentUser == null)
             {
-                AppConnect.CurrentUser = db.Login(LoginBox.Text, PasswordBox.Password);
-                if (AppConnect.CurrentUser == null)
-                {
-                    MessageBox.Show("Проверьте логин и пароль.");
-                    return;
-                }
+                MessageBox.Show("Проверьте логин и пароль.");
+                return;
+            }
 
-                new MainWindow().Show();
-                Close();
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show(ex.Message, "Ошибка подключения");
-            }
+            new MainWindow().Show();
+            Close();
         }
 
         private void Register_Click(object sender, RoutedEventArgs e)

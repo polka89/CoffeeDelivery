@@ -12,9 +12,6 @@ packages/
 *.pdb
 *.cache
 
-# Local connection credentials
-mysql.settings
-
 # Windows
 Thumbs.db
 Desktop.ini

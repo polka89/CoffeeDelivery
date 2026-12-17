@@ -2,7 +2,6 @@ using MySql.Data.MySqlClient;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
-using System.IO;
 using System.Linq;
 using System.Security.Cryptography;
 using System.Text;
@@ -11,13 +10,8 @@ namespace CoffeeDelivery
 {
     public class DatabaseService
     {
-        public static string ConnectionString = LoadConnection();
-        static string LoadConnection() { var path=Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"mysql.settings"); if(File.Exists(path)){var p=File.ReadAllLines(path);if(p.Length>=5)return "Server="+p[0]+";Port="+p[1]+";Database="+p[2]+";Uid="+p[3]+";Pwd="+p[4]+";CharSet=utf8mb4;";} return ConfigurationManager.ConnectionStrings["CoffeeDb"].ConnectionString; }
-        MySqlConnection Open() { var c = new MySqlConnection(ConnectionString); c.Open(); return c; }
-        public void Deploy(string scriptPath)
-        {
-            using (var c = new MySqlConnection(ConnectionString.Replace("Database=coffee_delivery;", ""))) { c.Open(); using(var check=new MySqlCommand("SELECT SCHEMA_NAME FROM INFORMATION_SCHEMA.SCHEMATA WHERE SCHEMA_NAME='coffee_delivery'",c)) if(check.ExecuteScalar()!=null) throw new InvalidOperationException("База coffee_delivery уже существует. Скрипт предназначен для первого создания новой базы и пересоздаёт таблицы."); var sql = File.ReadAllText(scriptPath, Encoding.UTF8); foreach (var part in sql.Split(';')) if (!string.IsNullOrWhiteSpace(part)) using (var cmd = new MySqlCommand(part, c)) cmd.ExecuteNonQuery(); }
-        }
+        private readonly string connectionString = ConfigurationManager.ConnectionStrings["CoffeeDeliveryConnection"].ConnectionString;
+        MySqlConnection Open() { var c = new MySqlConnection(connectionString); c.Open(); return c; }
         static string Hash(string s) { using (var sha = SHA256.Create()) return BitConverter.ToString(sha.ComputeHash(Encoding.UTF8.GetBytes(s))).Replace("-", "").ToLowerInvariant(); }
         public User Login(string login, string password) { using (var c = Open()) using (var q = new MySqlCommand("SELECT id,login,full_name,role_id FROM users WHERE login=@l AND password=@p", c)) { q.Parameters.AddWithValue("@l", login); q.Parameters.AddWithValue("@p", Hash(password)); using (var r = q.ExecuteReader()) return r.Read() ? new User { Id = r.GetInt32(0), Login = r.GetString(1), FullName = r.GetString(2), RoleId = r.GetInt32(3) } : null; } }
         public void Register(string login, string password, string name, string phone) { using (var c = Open()) using (var q = new MySqlCommand("INSERT INTO users(login,password,full_name,phone,role_id) VALUES(@l,@p,@n,@t,(SELECT id FROM roles WHERE name='Пользователь'))", c)) { q.Parameters.AddWithValue("@l", login); q.Parameters.AddWithValue("@p", Hash(password)); q.Parameters.AddWithValue("@n", name); q.Parameters.AddWithValue("@t", phone); q.ExecuteNonQuery(); } }

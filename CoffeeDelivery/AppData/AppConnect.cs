@@ -24,7 +24,7 @@ namespace CoffeeDelivery.AppData
         {
             Roles.Add(new Role { Id = 1, Name = "Админ" });
             Roles.Add(new Role { Id = 2, Name = "Пользователь" });
-            Users.Add(new User { Id = 1, Login = "admin", Password = "admin123", FullName = "Александр Воронцов", Phone = "+7-900-100-01-01", RoleId = 1 });
+            Users.Add(new User { Id = 1, Login = "admin", Password = "admin", FullName = "Александр Воронцов", Phone = "+7-900-100-01-01", RoleId = 1 });
             Users.Add(new User { Id = 2, Login = "user", Password = "user123", FullName = "Мария Соколова", Phone = "+7-900-100-01-02", RoleId = 2 });
             Users.Add(new User { Id = 3, Login = "ivanov", Password = "coffee3", FullName = "Екатерина Иванова", Phone = "+7-900-100-01-03", RoleId = 2 });
             Users.Add(new User { Id = 4, Login = "petrov", Password = "coffee4", FullName = "Дмитрий Петров", Phone = "+7-900-100-01-04", RoleId = 2 });

@@ -1,0 +1,48 @@
+<Window x:Class="CoffeeDelivery.AdminWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="Панель администратора" Height="900" Width="1080" MinHeight="700" MinWidth="850" WindowStartupLocation="CenterScreen">
+ <DockPanel Margin="18">
+  <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,12">
+   <TextBlock Text="☕ Панель администратора" FontSize="22" FontWeight="Bold" VerticalAlignment="Center" Margin="6"/>
+   <Button Content="Товары и категории" Click="ProductsTab_Click"/><Button Content="Заказы" Click="OrdersTab_Click"/><Button Content="Курьеры и пользователи" Click="DirectoryTab_Click"/><Button Content="Выйти" Background="#8D6E63" Click="Logout_Click"/>
+  </StackPanel>
+  <ListView>
+   <ListViewItem x:Name="ProductsSection">
+    <Border Background="White" BorderBrush="#D7CCC8" BorderThickness="1" CornerRadius="10" Padding="16" Margin="4">
+     <StackPanel>
+      <TextBlock Text="Товары меню" FontSize="19" FontWeight="SemiBold"/>
+      <ListView x:Name="ProductList" Height="260" SelectionChanged="Product_Changed">
+       <ListView.ItemTemplate><DataTemplate><Border Background="#FFFBF7" BorderBrush="#D7CCC8" BorderThickness="1" CornerRadius="8" Padding="9" Margin="3"><StackPanel><TextBlock Text="{Binding Name}" FontSize="16" FontWeight="SemiBold"/><TextBlock Text="{Binding Category}"/><TextBlock Text="{Binding Description}" TextWrapping="Wrap"/><TextBlock Text="{Binding Price, StringFormat={}{0} ₽}"/></StackPanel></Border></DataTemplate></ListView.ItemTemplate>
+      </ListView>
+      <TextBlock Text="Карточка товара" FontWeight="SemiBold" Margin="4,12,4,0"/>
+      <WrapPanel><TextBox x:Name="ProductNameBox" Width="190" ToolTip="Название"/><ComboBox x:Name="ProductCategoryBox" DisplayMemberPath="Name" Width="160" Margin="4"/><TextBox x:Name="ProductDescriptionBox" Width="250" ToolTip="Описание"/><TextBox x:Name="ProductPriceBox" Width="90" ToolTip="Цена"/><TextBox x:Name="ProductWeightBox" Width="90" ToolTip="Вес, г"/></WrapPanel>
+      <WrapPanel><Button Content="Добавить товар" Click="ProductAdd_Click"/><Button Content="Сохранить товар" Click="ProductSave_Click"/><Button Content="Удалить товар" Background="#C62828" Click="ProductDelete_Click"/></WrapPanel>
+      <TextBlock Text="Категории" FontWeight="SemiBold" Margin="4,12,4,0"/>
+      <ListView x:Name="CategoryList" Height="120"><ListView.ItemTemplate><DataTemplate><Border Background="#FFFBF7" BorderBrush="#D7CCC8" BorderThickness="1" Padding="6" Margin="2"><TextBlock Text="{Binding Name}"/></Border></DataTemplate></ListView.ItemTemplate></ListView>
+      <WrapPanel><TextBox x:Name="CategoryNameBox" Width="200" ToolTip="Название категории"/><Button Content="Добавить" Click="CategoryAdd_Click"/><Button Content="Сохранить выбранную" Click="CategorySave_Click"/><Button Content="Удалить выбранную" Background="#C62828" Click="CategoryDelete_Click"/></WrapPanel>
+     </StackPanel>
+    </Border>
+   </ListViewItem>
+   <ListViewItem x:Name="OrdersSection" Visibility="Collapsed">
+    <Border Background="White" BorderBrush="#D7CCC8" BorderThickness="1" CornerRadius="10" Padding="16" Margin="4">
+     <StackPanel>
+      <TextBlock Text="Все заказы" FontSize="19" FontWeight="SemiBold"/>
+      <ListView x:Name="OrderList" Height="430" SelectionChanged="Order_Changed"><ListView.ItemTemplate><DataTemplate><Border Background="#FFFBF7" BorderBrush="#D7CCC8" BorderThickness="1" Padding="9" Margin="3"><TextBlock Text="{Binding}" TextWrapping="Wrap"/></Border></DataTemplate></ListView.ItemTemplate></ListView>
+      <WrapPanel><TextBox x:Name="OrderIdBox" Width="90" ToolTip="Номер заказа"/><ComboBox x:Name="OrderStatusBox" Width="190" Margin="4"/><ComboBox x:Name="OrderCourierBox" Width="240" Margin="4"/><Button Content="Сохранить статус и курьера" Click="OrderSave_Click"/><Button Content="Удалить заказ" Background="#C62828" Click="OrderDelete_Click"/></WrapPanel>
+     </StackPanel>
+    </Border>
+   </ListViewItem>
+   <ListViewItem x:Name="DirectorySection" Visibility="Collapsed">
+    <Border Background="White" BorderBrush="#D7CCC8" BorderThickness="1" CornerRadius="10" Padding="16" Margin="4">
+     <StackPanel>
+      <TextBlock Text="Курьеры" FontSize="19" FontWeight="SemiBold"/>
+      <ListView x:Name="CourierList" Height="170" SelectionChanged="Courier_Changed"><ListView.ItemTemplate><DataTemplate><Border Background="#FFFBF7" BorderBrush="#D7CCC8" BorderThickness="1" Padding="6" Margin="2"><TextBlock Text="{Binding}"/></Border></DataTemplate></ListView.ItemTemplate></ListView>
+      <WrapPanel><TextBox x:Name="CourierNameBox" Width="190" ToolTip="ФИО курьера"/><TextBox x:Name="CourierPhoneBox" Width="150" ToolTip="Телефон"/><TextBox x:Name="CourierTransportBox" Width="130" ToolTip="Транспорт"/><Button Content="Добавить курьера" Click="CourierAdd_Click"/><Button Content="Сохранить" Click="CourierSave_Click"/><Button Content="Удалить" Background="#C62828" Click="CourierDelete_Click"/></WrapPanel>
+      <TextBlock Text="Пользователи" FontSize="19" FontWeight="SemiBold" Margin="4,14,4,0"/>
+      <ListView x:Name="UserList" Height="180" SelectionChanged="User_Changed"><ListView.ItemTemplate><DataTemplate><Border Background="#FFFBF7" BorderBrush="#D7CCC8" BorderThickness="1" Padding="6" Margin="2"><TextBlock Text="{Binding}"/></Border></DataTemplate></ListView.ItemTemplate></ListView>
+      <WrapPanel><TextBox x:Name="UserLoginBox" Width="130" ToolTip="Логин"/><PasswordBox x:Name="UserPasswordBox" Width="130"/><TextBox x:Name="UserNameBox" Width="190" ToolTip="ФИО"/><TextBox x:Name="UserPhoneBox" Width="150" ToolTip="Телефон"/><ComboBox x:Name="UserRoleBox" DisplayMemberPath="Name" Width="150" Margin="4"/></WrapPanel>
+      <WrapPanel><Button Content="Добавить пользователя" Click="UserAdd_Click"/><Button Content="Сохранить пользователя" Click="UserSave_Click"/><Button Content="Удалить пользователя" Background="#C62828" Click="UserDelete_Click"/></WrapPanel>
+     </StackPanel>
+    </Border>
+   </ListViewItem>
+  </ListView>
+ </DockPanel>
+</Window>

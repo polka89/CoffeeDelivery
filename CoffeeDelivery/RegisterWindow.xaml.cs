@@ -20,6 +20,18 @@ namespace CoffeeDelivery
                 return;
             }
 
+            int digitCount = PhoneBox.Text.Count(char.IsDigit);
+            if (digitCount != 11)
+            {
+                MessageBox.Show("Телефон должен содержать ровно 11 цифр");
+                return;
+            }
+            if (PasswordBox.Password.Length < 8)
+            {
+                MessageBox.Show("Пароль должен содержать минимум 8 символов");
+                return;
+            }
+
             if (AppConnect.Users.Any(u => u.Login == LoginBox.Text.Trim()))
             {
                 MessageBox.Show("Такой логин уже используется.");

@@ -21,7 +21,8 @@ namespace CoffeeDelivery
                 return;
             }
 
-            new MainWindow().Show();
+            if (AppConnect.CurrentUser.RoleId == 1) new AdminWindow().Show();
+            else new MenuWindow().Show();
             Close();
         }
 

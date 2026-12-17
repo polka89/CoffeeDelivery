@@ -1,0 +1,20 @@
+# Visual Studio
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+[Bb]in/
+[Oo]bj/
+Debug/
+Release/
+packages/
+*.pdb
+*.cache
+
+# Local connection credentials
+mysql.settings
+
+# Windows
+Thumbs.db
+Desktop.ini
